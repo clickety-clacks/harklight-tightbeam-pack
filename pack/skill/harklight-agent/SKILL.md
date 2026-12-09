@@ -89,6 +89,24 @@ tightbeam harklight-progress --message "$HARKLIGHT_ITEM" \
   --percent 50 --stage "Verification"
 ```
 
+Give `--next-update-due` on the send or on any update to say when you expect
+to send the next update: an RFC 3339 time or a duration from now such as
+`45m`, `6h` or `2d`. Without it, Harklight expects the next update one day
+after this one. Each update sets the due time afresh.
+
+```sh
+tightbeam harklight-progress --message "$HARKLIGHT_ITEM" \
+  --percent 60 --stage "Verification" --next-update-due 4h
+```
+
+If the due time passes with no update while the bar is below 100%, Harklight
+reminds you: Tightbeam wakes the session that sent the Progress message with a
+reminder naming the item. There are at most two reminders, 24 hours apart, and
+never one sooner than 30 minutes after an update. Answer a reminder with a
+Progress update (with a new due time if the work will take longer), or finish
+or retract the message. Clearing a bar on the person's screen does not stop
+reminders. Progress messages are never bounced.
+
 The Progress command retains ordinary uploaded attachments on the matched
 revision without reattaching them. Read the current revision's file manifest
 when you need a file.
@@ -149,6 +167,8 @@ For a raw Agent Progress update, use the actual conversation handle and item:
 harklight-agent progress --session "$HARKLIGHT_HANDLE" \
   --request "$HARKLIGHT_ITEM" --percent 50 --stage "Verification"
 ```
+
+Raw Agent `send` with Progress and `progress` take the same `--next-update-due`.
 
 Progress reads the content, revision and attachment metadata together. Its
 conditional PUT changes Progress while carrying the other message fields and
@@ -464,7 +484,10 @@ and last completed checkpoint to decide recovery. For Tightbeam-managed
 feeds, use `tightbeam harklight-retry --session` when the gateway reports
 a paused or held route. Escalate repeated failures with the diagnostic.
 
-Advisories retain their subtype payload; not every advisory has text. Use
+Advisories retain their subtype payload; not every advisory has text. A
+Progress reminder is an advisory with `advisory_type: "progress_update_due"`,
+carrying `reminder` (1 or 2), `due_at_ms`, `percent` and `text`; it is `moot`
+once a newer update is accepted or the item ends. Use
 `advisory-ack --item-id ID --advisory-id ID` for acknowledgment. Session end
 changes availability without closing conversations. For focus and show, use
 the existing grants; a show takes at most one device name or device ID. Do not
