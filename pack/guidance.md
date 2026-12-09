@@ -42,7 +42,9 @@ targets protocol 0.2 with matching Server, Agent, app, web and Tightbeam integra
 Product owners and delivery owners reach the operator this way.
 
 - Delivery owners: show your product's progress by updating its Harklight
-  progress bar. Don't send milestone reports. If you can't create or update a
+  progress bar, with `--next-update-due` set to when you expect your next
+  update. If Tightbeam wakes you with a reminder that an update is overdue,
+  update the bar (or finish or retract it). Don't send milestone reports. If you can't create or update a
   progress bar yet, that's fine; you don't have access to it yet, so send
   nothing instead. The first time you find you can create or update one, send
   the operator one Harklight message saying so, so they can finalize this guidance.
