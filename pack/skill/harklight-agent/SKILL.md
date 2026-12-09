@@ -82,12 +82,15 @@ tightbeam harklight-send --session new --sender-id "$HARKLIGHT_SENDER" \
     {"id":"place","question":"Where?","choices":["Office","Park"]}]'
 ```
 
-Harklight adds Other, a written answer, to every group. The person must answer
-every group before they can submit. The answer has one entry per group:
-`terminal.outcome` has kind `groups`, with each group's `choice` (and any
-`note`) or `reply` text, in group order. If the send is refused because a
-device or browser the person uses, or the Server, cannot show grouped
-questions, send each question as its own request message instead.
+Grouped questions stand alone: don't add `--choices-json`, `--reply` or
+`--answer-ui`. Harklight adds Other, a written answer, to every group. The
+person must answer every group before they can submit. The answer has one entry
+per group: `terminal.outcome` has kind `groups`, with each group's `choice`
+(and any `note`) or `reply` text, in group order. The person may instead write
+one reply to the whole message (kind `reply`). If the send is refused with
+reason `grouped_choices_unsupported`, because a device or browser the person
+uses, or the Server, cannot show grouped questions, send each question as its
+own request message instead.
 
 Use `--type request` with `--choices-json` for decisions or `--reply` for an
 open question. Use `--type fyi` for a Seen-only informational update. Opening
