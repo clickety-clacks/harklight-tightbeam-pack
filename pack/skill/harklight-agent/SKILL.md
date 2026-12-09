@@ -70,6 +70,25 @@ message was sent. Tightbeam output fields use camelCase; the nested `result`
 retains the Agent record's snake_case fields, such as `item_id` and
 `session_handle`.
 
+To ask several related questions in one request, where
+`tightbeam harklight-send --help` lists `--choice-groups-json`, pass the
+questions as groups. Each group has an `id`, a `question` and `choices`
+(labels, or `{"id", "label"}` objects):
+
+```sh
+tightbeam harklight-send --session new --sender-id "$HARKLIGHT_SENDER" \
+  --type request --title "Product: plan the offsite" \
+  --choice-groups-json '[{"id":"day","question":"Which day?","choices":["Tuesday","Thursday"]},
+    {"id":"place","question":"Where?","choices":["Office","Park"]}]'
+```
+
+Harklight adds Other, a written answer, to every group. The person must answer
+every group before they can submit. The answer has one entry per group:
+`terminal.outcome` has kind `groups`, with each group's `choice` (and any
+`note`) or `reply` text, in group order. If the send is refused because a
+device or browser the person uses, or the Server, cannot show grouped
+questions, send each question as its own request message instead.
+
 Use `--type request` with `--choices-json` for decisions or `--reply` for an
 open question. Use `--type fyi` for a Seen-only informational update. Opening
 a message is not Seen or an answer. Put the product in the title when sharing
