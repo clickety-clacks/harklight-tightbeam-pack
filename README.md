@@ -1,5 +1,9 @@
 # Harklight for Tightbeam
 
+> **This pack is retired.** Use [Tightbeam](https://github.com/clickety-clacks/tightbeam) for native Harklight guidance and the optional people relay. Both are included starting with [Tightbeam v0.1.17+7322](https://github.com/clickety-clacks/tightbeam/releases/tag/v0.1.17%2B7322). The relay is [opt-in](https://github.com/clickety-clacks/tightbeam/blob/8915915f978f43e15264cb6292bf8758efba1885/docs/feature-flags.md).
+>
+> [Pack v0.2.2](https://github.com/clickety-clacks/harklight-tightbeam-pack/releases/tag/v0.2.2) is the final standalone release. The documentation below is retained for existing pack users.
+
 A versioned guidance pack for Tightbeam organizations that use the
 engineering-kungfu bundle. It adds the Harklight Agent skill, elects that skill
 for the roles used by the reference installation, and adds a marked guidance
